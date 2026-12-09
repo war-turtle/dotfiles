@@ -2,7 +2,9 @@
 "cargo:gitui" = "latest"
 "cargo:oxker" = "latest"
 cheat = "latest"
+chezmoi = "latest"
 deno = "latest"
+fzf = "latest"
 go = "1.23"
 golangci-lint = "latest"
 java = "temurin-11"
@@ -14,6 +16,8 @@ pipx = "latest"
 "pipx:awsmfa" = "latest"
 python = "3.13"
 rust = "latest"
+zellij = "latest"
+zoxide = "latest"
 
 [settings]
 experimental = true
