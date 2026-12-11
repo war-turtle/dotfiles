@@ -4,14 +4,19 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Load starship theme
-# line 1: `starship` binary as command, from github release
-# line 2: starship setup at clone(create init.zsh, completion)
-# line 3: pull behavior same as clone, source init.zsh
-zinit ice as"command" from"gh-r" \
-          atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
-          atpull"%atclone" src"init.zsh"
-zinit light starship/starship
+# Only use Zinit to download starship on non-NixOS systems
+if [[ ! -f /etc/NIXOS ]]; then
+    # Load starship theme
+    # line 1: `starship` binary as command, from github release
+    # line 2: starship setup at clone(create init.zsh, completion)
+    # line 3: pull behavior same as clone, source init.zsh
+    zinit ice as"command" from"gh-r" \
+            atclone"./starship init zsh > init.zsh; ./starship completions zsh > _starship" \
+            atpull"%atclone" src"init.zsh"
+    zinit light starship/starship
+else
+    eval "$(starship init zsh)"
+fi
 
 # Add in zsh plugins
 zinit light zsh-users/zsh-syntax-highlighting
@@ -68,9 +73,6 @@ alias c="clear"
 alias cz="chezmoi"
 alias cheat="cheat -c"
 
-# setup language as UTF-8
-LANG=en_EN.UTF8
-
 # setup default editor
 export EDITOR="$(which vim)"
 
@@ -92,5 +94,7 @@ export PATH="$HOME/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 
 # setup mise en place
-eval "$(mise activate zsh)"
+if [[ ! -f /etc/NIXOS ]]; then
+    eval "$(mise activate zsh)"
+fi
 

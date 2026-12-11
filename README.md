@@ -51,6 +51,9 @@ chezmoi merge ~/.zshrc
 ```
 In the opened vs code window, local files are on the left and files from github are on the right
 
+`cz diff` always shows the diff between the code in `cz cd` and the file it is tracking, so even
+if you have merged your changes using the `cz merge` command the diff can keep showing changes.
+
 you can also use merge-all to merge all the file once instead of doing it one by one
 ```bash
 cz merge-all
@@ -59,6 +62,19 @@ cz merge-all
 If you decide to do merges one by one and want to check which all files changed use:
 ```bash
 cz diff | grep '^+++ '
+```
+
+After merging is done, you will have to manually add and commit the files by doing the following:
+```bash
+cz cd
+git add .
+git commit -m "<commit-message>"
+git push origin main
+```
+
+When you are satisfied by the changes in `cz cd` directory (aka after merge), you need to need to run
+```bash
+cz apply
 ```
 
 refer to [faqs](https://www.chezmoi.io/user-guide/frequently-asked-questions/usage/) to read `How do I edit my dotfiles with chezmoi?`
