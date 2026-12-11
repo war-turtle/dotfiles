@@ -63,15 +63,15 @@ local function launchOrFocusOrRotate(app)
 end
 
 local ctrlCmdShortcuts = {
-	{ "1", "IntelliJ IDEA" },
-	{ "2", "Ghostty" },
-	{ "3", "Vivaldi" },
-	{ "4", "Obsidian" },
-	{ "5", "Finder" },
-	{ "s", "Slack" },
-	{ "z", "zoom.us" },
-	{ "x", "Postman" },
-	{ "a", "Zotero" },
+	-- { "1", "IntelliJ IDEA" },
+	-- { "2", "Ghostty" },
+	-- { "3", "Vivaldi" },
+	-- { "4", "Obsidian" },
+	-- { "5", "Finder" },
+	-- { "s", "Slack" },
+	-- { "z", "zoom.us" },
+	-- { "x", "Postman" },
+	-- { "a", "Zotero" },
 }
 
 for i, shortcut in ipairs(ctrlCmdShortcuts) do
@@ -107,3 +107,13 @@ function catcher(event)
 	end
 end
 fn_tapper = hs.eventtap.new({ hs.eventtap.event.types.keyDown }, catcher):start()
+
+-- to switch to hdmi1 on LG monitor
+hs.hotkey.bind({"ctrl"}, "F1", function()
+  hs.execute("/opt/homebrew/bin/betterdisplaycli set --namelike=LG --ddcAlt=0x90 --vcp=inputSelectAlt")
+end)
+
+-- to switch to hdmi2 on LG monitor
+hs.hotkey.bind({"ctrl"}, "F2", function()
+  hs.execute("/opt/homebrew/bin/betterdisplaycli set --namelike=LG --ddcAlt=0x91 --vcp=inputSelectAlt")
+end)
