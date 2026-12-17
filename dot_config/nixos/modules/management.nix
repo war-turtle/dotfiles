@@ -9,6 +9,7 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
+    persistent = true; # Runs on next boot if computer is off during the schedule
     options = "--delete-older-than 15d";
   };
 
