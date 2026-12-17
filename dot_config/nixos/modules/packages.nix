@@ -28,11 +28,6 @@ in
      hdmi1
      hdmi2
      ghostty
-     gnomeExtensions.clipboard-history
-     gnomeExtensions.dash-to-dock
-     gnomeExtensions.multi-monitor-bar
-     gnomeExtensions.brightness-control-using-ddcutil
-     gnome-extension-manager # Optional GUI for tweaking settings
      gnome-tweaks # Optional, useful for managing extensions via GUI
      chezmoi
      zellij
